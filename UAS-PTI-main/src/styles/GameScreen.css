@@ -1,0 +1,164 @@
+/* styles/GameScreen.css */
+
+/* --- Container Utama GameScreen --- */
+.game-screen-container {
+  display: grid;
+  grid-template-rows: auto 1fr; /* Status bar di atas, sisa untuk area game utama */
+  height: 100vh;
+  width: 100vw;
+  background-color: #282c34;
+  overflow: hidden;
+}
+
+/* --- Area Utama Game (Map + Sidebar) --- */
+.game-main-area {
+  display: grid;
+  /* Kolom kiri (peta) 4 bagian, kolom kanan (sidebar) 1 bagian */
+  grid-template-columns: 4fr 1fr; /* Rasio lebar kolom. Sesuaikan jika perlu */
+  gap: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+  min-height: 0; /* Penting untuk grid item yang memiliki overflow */
+}
+
+/* --- Kolom Peta (Kiri) --- */
+.game-map-column {
+  background-color: #3a3f4a;
+  border-radius: 8px;
+  overflow: hidden; /* Penting: mencegah konten meluber */
+  position: relative; /* Penting: dasar untuk positioning absolute elemen anak */
+  /* Hapus display: flex; justify-content: center; align-items: center; dari sini */
+  /* Biarkan MapAndAvatar mengisi penuh area ini, dan MapAndAvatar yang akan memusatkan avatarnya */
+}
+
+/* --- Kolom Sidebar (Kanan) --- */
+.game-right-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0; /* Penting untuk flex children yang bisa di-scroll */
+}
+
+/* --- Overlay Animasi Aktivitas --- */
+.activity-animation-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1001;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 8px;
+}
+
+/* --- Gambar GIF dalam Overlay --- */
+.activity-gif-map {
+  width: 80%;
+  height: 80%;
+  object-fit: contain; /* Penting: agar GIF diskalakan tanpa terpotong dan mempertahankan rasio aspek */
+  border-radius: 5px;
+}
+
+/* --- Tombol Fast Forward dalam Overlay --- */
+.fast-forward-button-overlay {
+  position: absolute;
+  bottom: 20px;
+
+  padding: 10px 20px;
+  font-size: 1em;
+  font-weight: bold;
+  color: white;
+  background-color: #007bff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.fast-forward-button-overlay:hover {
+  background-color: #0056b3;
+}
+
+/* --- Kontrol Overlay (Joystick & Back Button) --- */
+.game-overlay-controls {
+  position: absolute; /* Posisi absolut relatif terhadap .game-map-column */
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 500; /* Pastikan di atas peta, tapi di bawah overlay animasi */
+}
+
+.back-to-main-map-button {
+  padding: 10px 15px;
+  font-size: 0.9em;
+  color: white;
+  background-color: #dc3545;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.back-to-main-map-button:hover {
+  background-color: #c82333;
+}
+
+/* --- Responsivitas (Opsional) --- */
+@media (max-width: 768px) {
+  .game-main-area {
+    grid-template-columns: 1fr;
+    grid-template-rows: 60% 40%;
+    gap: 5px;
+    padding: 5px;
+  }
+
+  .game-overlay-controls {
+    bottom: 10px;
+    left: 10px;
+    flex-direction: row;
+    gap: 5px;
+  }
+
+  .fast-forward-button-overlay {
+    padding: 8px 15px;
+    font-size: 0.9em;
+  }
+}
+
+/* --- Styling untuk Komponen ActivityDetails --- */
+.activity-details-container {
+  background-color: #4a4f5d;
+  padding: 15px;
+  border-radius: 8px;
+  color: white;
+  flex-grow: 1;
+  overflow-y: auto;
+  max-height: 100%;
+  box-sizing: border-box;
+}
+
+/* --- Styling untuk Komponen Inventory --- */
+.inventory-container {
+  background-color: #4a4f5d;
+  padding: 15px;
+  border-radius: 8px;
+  color: white;
+  flex-grow: 1;
+  overflow-y: auto;
+  max-height: 100%;
+  box-sizing: border-box;
+}
+
+/* --- Styling untuk Komponen MapAndAvatar (PENTING: Di styles/MapAndAvatar.css) --- */
+/* Pastikan Anda memiliki file styles/MapAndAvatar.css dengan isi berikut */
+/* Pastikan path gambar peta sudah benar, contoh: url('../assets/maps/main-map.png') */
